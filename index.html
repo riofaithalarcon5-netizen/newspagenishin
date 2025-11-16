@@ -1,0 +1,2595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revaeri News - Premium News & Journalism</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #361732;
+            --accent: #CA8CC2;
+            --accent-hover: #BE72B4;
+            --text: #532D4E;
+            --light-gray: #FAF4FA;
+            --border: #EDDEEB;
+            --bg: #FAF4FA;
+            --card-bg: #FFFFFF;
+            --heading: #361732;
+            --body-text: #532D4E;
+        }
+
+        [data-theme="dark"] {
+            --primary: #361732;
+            --accent: #CA8CC2;
+            --accent-hover: #BE72B4;
+            --text: #FAF4FA;
+            --light-gray: #532D4E;
+            --border: #6B4766;
+            --bg: #361732;
+            --card-bg: #532D4E;
+            --heading: #FFFFFF;
+            --body-text: #FAF4FA;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--body-text);
+            line-height: 1.7;
+            background: var(--bg);
+            transition: background 0.5s ease, color 0.5s ease;
+            font-size: 16px;
+            font-weight: 400;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--heading);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes ticker {
+            0% {
+                transform: translateX(100%);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Breaking News Ticker */
+        .ticker {
+            background: var(--accent);
+            color: var(--primary);
+            padding: 0.5rem 0;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            overflow: hidden;
+            position: relative;
+            animation: bounceIn 1s ease;
+        }
+
+        .ticker-content {
+            display: flex;
+            white-space: nowrap;
+            animation: ticker 30s linear infinite;
+        }
+
+        .ticker-item {
+            margin-right: 3rem;
+        }
+
+        /* Header */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            animation: slideInLeft 0.8s ease;
+        }
+
+        .header-top {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 1rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 0.3rem;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 25px;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease;
+        }
+
+        .search-bar input {
+            background: transparent;
+            border: none;
+            color: white;
+            outline: none;
+            font-size: 0.9rem;
+            width: 200px;
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .search-bar button {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .subscribe-btn {
+            background: var(--accent);
+            color: var(--primary);
+            padding: 0.7rem 2rem;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            letter-spacing: 0.05rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: bounceIn 1.2s ease;
+            border-radius: 5px;
+        }
+
+        .subscribe-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(202,140,194,0.3);
+            background: var(--accent-hover);
+        }
+
+        nav {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 1rem 2rem 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 3rem;
+            font-size: 0.95rem;
+            letter-spacing: 0.05rem;
+            text-transform: uppercase;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        nav a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Main Content */
+        .page-content {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .page-header {
+            text-align: left;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .page-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: var(--body-text);
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 100%;
+            margin: 4rem auto 0;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-main {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            border: none;
+        }
+
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            height: 600px;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .slide-image {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-main:hover .slide-image {
+            transform: scale(1.05);
+        }
+
+        .hero-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 3rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            color: white;
+            z-index: 2;
+        }
+
+        .slideshow-dots {
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            gap: 0.8rem;
+            z-index: 3;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--accent);
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        .slideshow-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 3;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border-radius: 5px;
+        }
+
+        .slideshow-nav:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .slideshow-nav:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        .prev {
+            left: 1rem;
+        }
+
+        .next {
+            right: 1rem;
+        }
+
+        .category-tag {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--primary);
+            padding: 0.4rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            font-family: 'Open Sans', sans-serif;
+            border-radius: 3px;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero-excerpt {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .article-meta {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .hero-side {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            animation: slideInRight 1s ease;
+        }
+
+        .side-article {
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+            background: var(--card-bg);
+            border-radius: 5px;
+        }
+
+        .side-article:hover {
+            box-shadow: 0 10px 30px rgba(202,140,194,0.2);
+            transform: translateY(-3px);
+        }
+
+        .side-article-image {
+            width: 100%;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+        }
+
+        .side-article h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .share-btn {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            padding: 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .share-btn:hover {
+            background: var(--accent);
+        }
+
+        /* Featured Section */
+        .featured {
+            background: var(--bg);
+            padding: 5rem 0;
+            margin: 0 0 5rem;
+        }
+
+        .featured-content {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        /* Trending News Section */
+        .trending-section {
+            max-width: 100%;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .trending-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .trending-header h2 {
+            font-size: 2rem;
+            margin: 0;
+        }
+
+        .trending-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .trending-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .trending-card:hover {
+            transform: translateY(-5px);
+        }
+
+        [data-theme="light"] .trending-card:hover {
+            box-shadow: 0 10px 30px rgba(202,140,194,0.3);
+        }
+
+        [data-theme="dark"] .trending-card:hover {
+            box-shadow: 0 10px 30px rgba(202,140,194,0.4);
+        }
+
+        body:not([data-theme="dark"]) .trending-card:hover {
+            box-shadow: 0 10px 30px rgba(202,140,194,0.3);
+        }
+
+        .trending-card-image {
+            width: 100%;
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .trending-card-content {
+            padding: 1.5rem;
+        }
+
+        .trending-card-content h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .trending-card-content .article-meta {
+            font-size: 0.85rem;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .article-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease;
+            border-radius: 5px;
+        }
+
+        .article-card:nth-child(1) {
+            animation-delay: 0.1s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .article-card:nth-child(2) {
+            animation-delay: 0.2s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .article-card:nth-child(3) {
+            animation-delay: 0.3s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .article-card:nth-child(4) {
+            animation-delay: 0.4s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .article-card:nth-child(5) {
+            animation-delay: 0.5s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .article-card:nth-child(6) {
+            animation-delay: 0.6s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Fixed glow for both light and dark mode */
+        [data-theme="light"] .article-card:hover {
+            box-shadow: 0 15px 40px rgba(202,140,194,0.3);
+        }
+
+        [data-theme="dark"] .article-card:hover {
+            box-shadow: 0 15px 40px rgba(202,140,194,0.4);
+        }
+
+        body:not([data-theme="dark"]) .article-card:hover {
+            box-shadow: 0 15px 40px rgba(202,140,194,0.3);
+        }
+
+        .article-image {
+            width: 100%;
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .article-content {
+            padding: 2rem;
+        }
+
+        .article-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .article-content p {
+            color: var(--body-text);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        /* Article Detail Page */
+        .article-detail {
+            max-width: 900px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .article-detail-header {
+            margin-bottom: 3rem;
+        }
+
+        .article-detail-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .article-detail-meta {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            margin-bottom: 2rem;
+            color: var(--body-text);
+            opacity: 0.8;
+        }
+
+        .article-detail-image {
+            width: 100%;
+            height: 500px;
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 3rem;
+            border-radius: 10px;
+        }
+
+        .article-detail-content {
+            font-size: 1.1rem;
+            line-height: 1.9;
+        }
+
+        .article-detail-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .article-detail-content h2 {
+            font-size: 2rem;
+            margin: 2rem 0 1rem;
+        }
+
+        .article-detail-content h3 {
+            font-size: 1.5rem;
+            margin: 1.5rem 0 1rem;
+        }
+
+        /* Category Page */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .category-article {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 0;
+            height: 280px;
+        }
+
+        .category-article:hover {
+            box-shadow: 0 15px 40px rgba(202,140,194,0.3);
+            transform: translateY(-3px);
+        }
+
+        [data-theme="dark"] .category-article:hover {
+            box-shadow: 0 15px 40px rgba(202,140,194,0.4);
+        }
+
+        .category-article-image {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            flex-shrink: 0;
+        }
+
+        .category-article-content {
+            padding: 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .category-article-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .category-article-content p {
+            color: var(--body-text);
+            margin-bottom: 1rem;
+            flex-grow: 1;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            margin: 5rem auto;
+            padding: 4rem 2rem;
+            background: var(--light-gray);
+            color: var(--primary);
+            text-align: center;
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+        
+        [data-theme="dark"] .newsletter {
+            background: var(--primary);
+            color: white;
+        }
+
+        .newsletter h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .newsletter p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--body-text);
+            font-size: 1rem;
+            border-radius: 5px;
+        }
+
+        .newsletter-form input::placeholder {
+            color: rgba(83, 45, 78, 0.5);
+        }
+
+        .newsletter-form button {
+            background: var(--accent);
+            color: var(--primary);
+            padding: 1rem 3rem;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            letter-spacing: 0.05rem;
+            transition: transform 0.3s ease;
+            font-family: 'Open Sans', sans-serif;
+            text-transform: uppercase;
+            border-radius: 5px;
+        }
+
+        .newsletter-form button:hover {
+            transform: scale(1.05);
+            background: var(--accent-hover);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 0.1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 2rem 2rem 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Dark Mode Toggle */
+        .theme-toggle {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            z-index: 1001;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(202,140,194,0.5);
+        }
+
+        .theme-toggle:active {
+            transform: scale(0.95);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            animation: fadeInUp 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: var(--bg);
+            margin: 5% auto;
+            padding: 3rem;
+            border: 1px solid var(--border);
+            width: 90%;
+            max-width: 900px;
+            border-radius: 10px;
+            color: var(--text);
+            animation: bounceIn 0.5s ease;
+        }
+
+        .close {
+            color: var(--text);
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: var(--accent);
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            margin: 2rem 0;
+            border-radius: 10px;
+        }
+
+        .modal-article-content {
+            font-size: 1.1rem;
+            line-height: 1.9;
+        }
+
+        .modal-article-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Hide content by default */
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* Responsive Design */
+                    @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 0 1rem;
+            }
+
+            .articles-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+
+            .trending-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-article {
+                grid-template-columns: 300px 1fr;
+                height: auto;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+
+            nav ul {
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-top, nav, .hero, .featured-content, .newsletter, .footer-content, .page-content, .article-detail, .trending-section {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.8rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .header-actions {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .search-bar {
+                width: 100%;
+            }
+
+            .search-bar input {
+                width: 100%;
+            }
+
+            .articles-grid, .trending-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .category-article {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+
+            .category-article-image {
+                height: 250px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .hero-title, .article-detail-title {
+                font-size: 2rem;
+            }
+
+            .section-title, .page-title {
+                font-size: 2rem;
+            }
+
+            .newsletter h2 {
+                font-size: 2rem;
+            }
+
+            .slideshow-container {
+                height: 400px;
+            }
+
+            .article-image, .side-article-image {
+                height: 200px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .hero-title, .article-detail-title {
+                font-size: 1.8rem;
+            }
+
+            .section-title, .page-title {
+                font-size: 1.8rem;
+            }
+
+            .newsletter h2 {
+                font-size: 1.8rem;
+            }
+
+            .slideshow-container {
+                height: 300px;
+            }
+
+            .article-image, .side-article-image {
+                height: 150px;
+            }
+
+            .hero-content {
+                padding: 2rem;
+            }
+
+            .article-content {
+                padding: 1.5rem;
+            }
+
+            .modal-content {
+                padding: 2rem;
+                width: 95%;
+                margin: 10% auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Breaking News Ticker -->
+    <div class="ticker">
+        <div class="ticker-content">
+            <span class="ticker-item">🔴 BREAKING: Climate Summit Reaches Historic Agreement</span>
+            <span class="ticker-item">💡 Tech Giant Unveils Revolutionary AI Breakthrough</span>
+            <span class="ticker-item">📈 Global Markets Surge Amid Economic Recovery</span>
+            <span class="ticker-item">🚀 SpaceX Announces First Mars Mission Details</span>
+            <span class="ticker-item">🏥 New Vaccine Breakthrough Shows 95% Efficacy</span>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-top">
+            <div class="logo" onclick="navigateTo('home')">Revaeri News</div>
+            <div class="header-actions">
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search news...">
+                    <button onclick="performSearch()">🔍</button>
+                </div>
+                <span id="current-date">Thursday, November 13, 2025</span>
+                <button class="subscribe-btn" onclick="openModal('subscribe')">Subscribe</button>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a onclick="navigateTo('home')">Home</a></li>
+                <li><a onclick="navigateTo('world')">World</a></li>
+                <li><a onclick="navigateTo('politics')">Politics</a></li>
+                <li><a onclick="navigateTo('business')">Business</a></li>
+                <li><a onclick="navigateTo('technology')">Technology</a></li>
+                <li><a onclick="navigateTo('culture')">Culture</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HOME PAGE -->
+        <div id="home-page" class="content-section active">
+            <section class="hero">
+                <article class="hero-main">
+                    <div class="slideshow-container">
+                        <div class="slide active">
+                            <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=1200')"></div>
+                            <div class="hero-content">
+                                <span class="category-tag">Featured Story</span>
+                                <h1 class="hero-title">The Future of Urban Living: How Cities Are Reinventing Themselves</h1>
+                                <p class="hero-excerpt">From vertical forests to sustainable infrastructure, metropolitan areas worldwide are embracing revolutionary changes that promise to reshape how we live, work, and thrive in the 21st century.</p>
+                                <div class="article-meta">By Sarah Mitchell • 12 min read • Nov 13, 2025</div>
+                                <div class="share-buttons">
+                                    <button class="share-btn" onclick="shareArticle('twitter', event)">🐦</button>
+                                    <button class="share-btn" onclick="shareArticle('facebook', event)">📘</button>
+                                    <button class="share-btn" onclick="shareArticle('linkedin', event)">💼</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="slide">
+                            <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?w=1200')"></div>
+                            <div class="hero-content">
+                                <span class="category-tag">Breaking News</span>
+                                <h1 class="hero-title">Climate Summit Reaches Historic Agreement on Carbon Neutrality</h1>
+                                <p class="hero-excerpt">World leaders commit to unprecedented measures in the fight against climate change, setting ambitious targets for the next decade.</p>
+                                <div class="article-meta">By David Park • 15 min read • Nov 13, 2025</div>
+                                <div class="share-buttons">
+                                    <button class="share-btn" onclick="shareArticle('twitter', event)">🐦</button>
+                                    <button class="share-btn" onclick="shareArticle('facebook', event)">📘</button>
+                                    <button class="share-btn" onclick="shareArticle('linkedin', event)">💼</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="slide">
+                            <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=1200')"></div>
+                            <div class="hero-content">
+                                <span class="category-tag">Innovation</span>
+                                <h1 class="hero-title">Quantum Computing: The Race to Build the Ultimate Machine</h1>
+                                <p class="hero-excerpt">Tech giants and startups alike are pushing the boundaries of quantum technology, promising to revolutionize everything from medicine to cryptography.</p>
+                                <div class="article-meta">By Lisa Zhang • 18 min read • Nov 13, 2025</div>
+                                <div class="share-buttons">
+                                    <button class="share-btn" onclick="shareArticle('twitter', event)">🐦</button>
+                                    <button class="share-btn" onclick="shareArticle('facebook', event)">📘</button>
+                                    <button class="share-btn" onclick="shareArticle('linkedin', event)">💼</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="slide">
+                            <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=1200')"></div>
+                            <div class="hero-content">
+                                <span class="category-tag">Space</span>
+                                <h1 class="hero-title">Mars Mission: Humanity's Next Giant Leap</h1>
+                                <p class="hero-excerpt">NASA and international partners announce ambitious plans for the first crewed mission to Mars, marking a new era in space exploration.</p>
+                                <div class="article-meta">By Dr. Elena Vasquez • 20 min read • Nov 13, 2025</div>
+                                <div class="share-buttons">
+                                    <button class="share-btn" onclick="shareArticle('twitter', event)">🐦</button>
+                                    <button class="share-btn" onclick="shareArticle('facebook', event)">📘</button>
+                                    <button class="share-btn" onclick="shareArticle('linkedin', event)">💼</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="slide">
+                            <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1576086213369-97a306d36557?w=1200')"></div>
+                            <div class="hero-content">
+                                <span class="category-tag">Health</span>
+                                <h1 class="hero-title">Revolutionary Gene Therapy Cures Rare Diseases</h1>
+                                <p class="hero-excerpt">Scientists achieve breakthrough in genetic medicine, offering hope for millions suffering from previously incurable conditions.</p>
+                                <div class="article-meta">By Prof. James Harrington • 14 min read • Nov 13, 2025</div>
+                                <div class="share-buttons">
+                                    <button class="share-btn" onclick="shareArticle('twitter', event)">🐦</button>
+                                    <button class="share-btn" onclick="shareArticle('facebook', event)">📘</button>
+                                    <button class="share-btn" onclick="shareArticle('linkedin', event)">💼</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="slide">
+                            <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1621504450181-5d356f61d307?w=1200')"></div>
+                            <div class="hero-content">
+                                <span class="category-tag">Economy</span>
+                                <h1 class="hero-title">Cryptocurrency Regulation: A Global Framework Emerges</h1>
+                                <p class="hero-excerpt">International bodies agree on unified standards for digital currencies, promising stability and growth in the crypto market.</p>
+                                <div class="article-meta">By Maria Gonzalez • 16 min read • Nov 13, 2025</div>
+                                <div class="share-buttons">
+                                    <button class="share-btn" onclick="shareArticle('twitter', event)">🐦</button>
+                                    <button class="share-btn" onclick="shareArticle('facebook', event)">📘</button>
+                                    <button class="share-btn" onclick="shareArticle('linkedin', event)">💼</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="slideshow-nav prev" onclick="changeSlide(-1)" aria-label="Previous slide">‹</button>
+                        <button class="slideshow-nav next" onclick="changeSlide(1)" aria-label="Next slide">›</button>
+                        
+                        <div class="slideshow-dots">
+                            <span class="dot active" onclick="currentSlide(0)"></span>
+                            <span class="dot" onclick="currentSlide(1)"></span>
+                            <span class="dot" onclick="currentSlide(2)"></span>
+                            <span class="dot" onclick="currentSlide(3)"></span>
+                            <span class="dot" onclick="currentSlide(4)"></span>
+                            <span class="dot" onclick="currentSlide(5)"></span>
+                        </div>
+                    </div>
+                </article>
+                
+                <div class="hero-side">
+                    <article class="side-article" onclick="openArticle('ai-revolution')">
+                        <div class="side-article-image" style="background-image: url('https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800')"></div>
+                        <span class="category-tag">Technology</span>
+                        <h3>AI Revolution: The New Frontier of Creative Industries</h3>
+                        <div class="article-meta">By James Chen • 8 min read</div>
+                        <div class="share-buttons">
+                            <button class="share-btn" onclick="shareArticle('twitter', event)">🐦</button>
+                            <button class="share-btn" onclick="shareArticle('facebook', event)">📘</button>
+                            <button class="share-btn" onclick="shareArticle('linkedin', event)">💼</button>
+                        </div>
+                    </article>
+                    
+                    <article class="side-article" onclick="openArticle('global-markets')">
+                        <div class="side-article-image" style="background-image: url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800')"></div>
+                        <span class="category-tag">Business</span>
+                        <h3>Global Markets Navigate Unprecedented Economic Shifts</h3>
+                        <div class="article-meta">By Alexandra Rodriguez • 6 min read</div>
+                        <div class="share-buttons">
+                            <button class="share-btn" onclick="shareArticle('twitter', event)">🐦</button>
+                            <button class="share-btn" onclick="shareArticle('facebook', event)">📘</button>
+                            <button class="share-btn" onclick="shareArticle('linkedin', event)">💼</button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Trending News Section -->
+            <section class="trending-section">
+                <div class="trending-header">
+                    <h2>Trending Now</h2>
+                </div>
+                <div class="trending-grid">
+                    <article class="trending-card" onclick="openArticle('vr-education')">
+                        <div class="trending-card-image" style="background-image: url('https://images.unsplash.com/photo-1617802690992-15d93263d3a9?w=800')"></div>
+                        <div class="trending-card-content">
+                            <span class="category-tag">Education</span>
+                            <h3>VR Transforms Education Experience</h3>
+                            <div class="article-meta">By Tom Wilson • 5 min read</div>
+                        </div>
+                    </article>
+
+                    <article class="trending-card" onclick="openArticle('ocean-cleanup')">
+                        <div class="trending-card-image" style="background-image: url('https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800')"></div>
+                        <div class="trending-card-content">
+                            <span class="category-tag">Environment</span>
+                            <h3>Ocean Cleanup Project Shows Results</h3>
+                            <div class="article-meta">By Maria Santos • 6 min read</div>
+                        </div>
+                    </article>
+
+                    <article class="trending-card" onclick="openArticle('fusion-energy')">
+                        <div class="trending-card-image" style="background-image: url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=800')"></div>
+                        <div class="trending-card-content">
+                            <span class="category-tag">Science</span>
+                            <h3>Fusion Energy Breakthrough Achieved</h3>
+                            <div class="article-meta">By Dr. Alan Foster • 8 min read</div>
+                        </div>
+                    </article>
+
+                    <article class="trending-card" onclick="openArticle('digital-fashion')">
+                        <div class="trending-card-image" style="background-image: url('https://thumbs.dreamstime.com/b/futuristic-fashion-model-walking-neon-lit-runway-showcasing-cyber-avant-garde-design-technology-infused-style-digital-era-391330379.jpg')"></div>
+                        <div class="trending-card-content">
+                            <span class="category-tag">Fashion</span>
+                            <h3>Digital Fashion Takes Center Stage</h3>
+                            <div class="article-meta">By Nina Rodriguez • 7 min read</div>
+                        </div>
+                    </article>
+
+                    <article class="trending-card" onclick="openArticle('space-tourism')">
+                        <div class="trending-card-image" style="background-image: url('https://images.unsplash.com/photo-1516849677043-ef67c9557e16?w=800')"></div>
+                        <div class="trending-card-content">
+                            <span class="category-tag">Space</span>
+                            <h3>Space Tourism Opens to Public</h3>
+                            <div class="article-meta">By Jack Morrison • 9 min read</div>
+                        </div>
+                    </article>
+
+                    <article class="trending-card" onclick="openArticle('plant-meat')">
+                        <div class="trending-card-image" style="background-image: url('https://images.unsplash.com/photo-1606787366850-de6330128bfc?w=800')"></div>
+                        <div class="trending-card-content">
+                            <span class="category-tag">Food Tech</span>
+                            <h3>Plant-Based Meat Reaches New Heights</h3>
+                            <div class="article-meta">By Chef Marco Silva • 6 min read</div>
+                        </div>
+                    </article>
+
+                    <article class="trending-card" onclick="openArticle('brain-interface')">
+                        <div class="trending-card-image" style="background-image: url('https://images.unsplash.com/photo-1617791160505-6f00504e3519?w=800')"></div>
+                        <div class="trending-card-content">
+                            <span class="category-tag">Neuroscience</span>
+                            <h3>Brain-Computer Interface Goes Wireless</h3>
+                            <div class="article-meta">By Dr. Sarah Lin • 10 min read</div>
+                        </div>
+                    </article>
+
+                    <article class="trending-card" onclick="openArticle('urban-farming')">
+                        <div class="trending-card-image" style="background-image: url('https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=800')"></div>
+                        <div class="trending-card-content">
+                            <span class="category-tag">Agriculture</span>
+                            <h3>Urban Farming Feeds Growing Cities</h3>
+                            <div class="article-meta">By Lucas Green • 7 min read</div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="featured">
+                <div class="featured-content">
+                    <div class="section-header">
+                        <h2 class="section-title">Editor's Picks</h2>
+                    </div>
+                    
+                    <div class="articles-grid">
+                        <article class="article-card" onclick="openArticle('independent-cinema')">
+                            <div class="article-image" style="background-image: url('https://images.esquiremag.ph/esquiremagph/images/2025/07/10/increase-in-show-esquire-main-image-1752124962.jpg')"></div>
+                            <div class="article-content">
+                                <span class="category-tag">Culture</span>
+                                <h3>The Renaissance of Independent Cinema</h3>
+                                <p>Exploring how streaming platforms and innovative storytelling are giving rise to a new golden age of filmmaking.</p>
+                                <div class="article-meta">By Michael Thompson • 10 min read</div>
+                                <div class="share-buttons">
+                                    <button class="share-btn" onclick="shareArticle('twitter', event)">🐦</button>
+                                    <button class="share-btn" onclick="shareArticle('facebook', event)">📘</button>
+                                    <button class="share-btn" onclick="shareArticle('linkedin', event)">💼</button>
+                                </div>
+                            </div>
+                        </article>
+                        
+                        <article class="article-card" onclick="openArticle('renewable-energy')">
+                            <div class="article-image" style="background-image: url('https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800')"></div>
+                            <div class="article-content">
+                                <span class="category-tag">Science</span>
+                                <h3>Breakthrough in Renewable Energy Storage</h3>
+                                <p>New battery technology promises to revolutionize how we capture and utilize clean energy at scale.</p>
+                                <div class="article-meta">By Dr. Emily Watson • 7 min read</div>
+                                <div class="share-buttons">
+                                    <button class="share-btn" onclick="shareArticle('twitter', event)">🐦</button>
+                                    <button class="share-btn" onclick="shareArticle('facebook', event)">📘</button>
+                                    <button class="share-btn" onclick="shareArticle('linkedin', event)">💼</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="article-card" onclick="openArticle('democracy-digital')">
+                            <div class="article-image" style="background-image: url('https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800')"></div>
+                            <div class="article-content">
+                                <span class="category-tag">Politics</span>
+                                <h3>Democracy in the Digital Age</h3>
+                                <p>How technology is reshaping political engagement and challenging traditional governance models worldwide.</p>
+                                <div class="article-meta">By Robert Kim • 9 min read</div>
+                                <div class="share-buttons">
+                                    <button class="share-btn" onclick="shareArticle('twitter', event)">🐦</button>
+                                    <button class="share-btn" onclick="shareArticle('facebook', event)">📘</button>
+                                    <button class="share-btn" onclick="shareArticle('linkedin', event)">💼</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="article-card" onclick="openArticle('green-cities')">
+                            <div class="article-image" style="background-image: url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=800')"></div>
+                            <div class="article-content">
+                                <span class="category-tag">Environment</span>
+                                <h3>Green Revolution: Cities Go Carbon-Free</h3>
+                                <p>Urban centers worldwide adopt innovative solutions to combat climate change, from electric transport to green architecture.</p>
+                                <div class="article-meta">By Emma Green • 11 min read</div>
+                                <div class="share-buttons">
+                                    <button class="share-btn" onclick="shareArticle('twitter', event)">🐦</button>
+                                    <button class="share-btn" onclick="shareArticle('facebook', event)">📘</button>
+                                    <button class="share-btn" onclick="shareArticle('linkedin', event)">💼</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="article-card" onclick="openArticle('5g-networks')">
+                            <div class="article-image" style="background-image: url('https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?w=800')"></div>
+                            <div class="article-content">
+                                <span class="category-tag">Tech</span>
+                                <h3>5G Networks Transform Daily Life</h3>
+                                <p>The rollout of fifth-generation wireless technology is enabling smart cities, autonomous vehicles, and immersive experiences.</p>
+                                <div class="article-meta">By Alex Rivera • 13 min read</div>
+                                <div class="share-buttons">
+                                    <button class="share-btn" onclick="shareArticle('twitter', event)">🐦</button>
+                                    <button class="share-btn" onclick="shareArticle('facebook', event)">📘</button>
+                                    <button class="share-btn" onclick="shareArticle('linkedin', event)">💼</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="article-card" onclick="openArticle('remote-work')">
+                            <div class="article-image" style="background-image: url('https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=800')"></div>
+                            <div class="article-content">
+                                <span class="category-tag">Society</span>
+                                <h3>The Rise of Remote Work Culture</h3>
+                                <p>How the pandemic accelerated the shift to flexible work arrangements, reshaping office dynamics and work-life balance.</p>
+                                <div class="article-meta">By Sophia Patel • 12 min read</div>
+                                <div class="share-buttons">
+                                    <button class="share-btn" onclick="shareArticle('twitter', event)">🐦</button>
+                                    <button class="share-btn" onclick="shareArticle('facebook', event)">📘</button>
+                                    <button class="share-btn" onclick="shareArticle('linkedin', event)">💼</button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- WORLD PAGE -->
+        <div id="world-page" class="content-section">
+            <div class="page-content">
+                <div class="page-header">
+                    <h1 class="page-title">World News</h1>
+                    <p class="page-subtitle">Global events and international affairs shaping our world</p>
+                </div>
+
+                <div class="category-grid">
+                    <article class="category-article" onclick="openArticle('europe-energy')">
+                        <div class="category-article-image" style="background-image: url('https://images.unsplash.com/photo-1473186578172-c141e6798cf4?w=800')"></div>
+                        <div class="category-article-content">
+                            <span class="category-tag">Europe</span>
+                            <h3>Europe's Energy Transformation: A Continental Shift</h3>
+                            <p>European nations accelerate their transition to renewable energy sources, setting ambitious targets to achieve carbon neutrality by 2050. The comprehensive strategy includes massive investments in wind, solar, and hydrogen technologies.</p>
+                            <div class="article-meta">By Pierre Dubois • 15 min read • Nov 12, 2025</div>
+                        </div>
+                    </article>
+
+                    <article class="category-article" onclick="openArticle('asia-tech')">
+                        <div class="category-article-image" style="background-image: url('https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=800')"></div>
+                        <div class="category-article-content">
+                            <span class="category-tag">Asia</span>
+                            <h3>Asia's Tech Giants Lead Global Innovation Wave</h3>
+                            <p>From Singapore to Seoul, Asian technology companies are pioneering breakthroughs in artificial intelligence, robotics, and sustainable tech. The region emerges as the global epicenter of technological advancement.</p>
+                            <div class="article-meta">By Yuki Tanaka • 12 min read • Nov 11, 2025</div>
+                        </div>
+                    </article>
+
+                    <article class="category-article" onclick="openArticle('africa-growth')">
+                        <div class="category-article-image" style="background-image: url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=800')"></div>
+                        <div class="category-article-content">
+                            <span class="category-tag">Africa</span>
+                            <h3>Africa's Economic Renaissance: The Next Frontier</h3>
+                            <p>African nations experience unprecedented economic growth driven by digital innovation, infrastructure development, and a youthful, tech-savvy population. Investment opportunities abound across the continent.</p>
+                            <div class="article-meta">By Amara Okonkwo • 14 min read • Nov 10, 2025</div>
+                        </div>
+                    </article>
+
+                    <article class="category-article" onclick="openArticle('middle-east-peace')">
+                        <div class="category-article-image" style="background-image: url('https://www.uae-embassy.org/sites/default/files/2021-11/Trilateral%20Meeting%20Newsletter%2010.18.jpg')"></div>
+                        <div class="category-article-content">
+                            <span class="category-tag">Middle East</span>
+                            <h3>Historic Peace Agreements Reshape Middle East Dynamics</h3>
+                            <p>Diplomatic breakthroughs and economic partnerships forge new alliances across the Middle East, promising stability and prosperity for the region's future generations.</p>
+                            <div class="article-meta">By Omar Hassan • 16 min read • Nov 9, 2025</div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+
+        <!-- POLITICS PAGE -->
+        <div id="politics-page" class="content-section">
+            <div class="page-content">
+                <div class="page-header">
+                    <h1 class="page-title">Politics</h1>
+                    <p class="page-subtitle">Analysis of political developments and policy debates</p>
+                </div>
+
+                <div class="category-grid">
+                    <article class="category-article" onclick="openArticle('election-reform')">
+                        <div class="category-article-image" style="background-image: url('https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=800')"></div>
+                        <div class="category-article-content">
+                            <span class="category-tag">Reform</span>
+                            <h3>Electoral Reform Gains Momentum Across Democracies</h3>
+                            <p>Multiple nations consider fundamental changes to their electoral systems, from ranked-choice voting to proportional representation, aiming to enhance democratic participation and representation.</p>
+                            <div class="article-meta">By Katherine Williams • 13 min read • Nov 12, 2025</div>
+                        </div>
+                    </article>
+
+                    <article class="category-article" onclick="openArticle('climate-policy')">
+                        <div class="category-article-image" style="background-image: url('https://pbs.twimg.com/media/FCTWFS-XEAEOyEK.jpg')"></div>
+                        <div class="category-article-content">
+                            <span class="category-tag">Environment</span>
+                            <h3>Climate Policy: From Promise to Action</h3>
+                            <p>Governments worldwide move beyond rhetoric, implementing concrete policies to address climate change. Carbon taxes, green infrastructure projects, and renewable energy mandates take center stage.</p>
+                            <div class="article-meta">By Dr. Marcus Green • 17 min read • Nov 11, 2025</div>
+                        </div>
+                    </article>
+
+                    <article class="category-article" onclick="openArticle('healthcare-debate')">
+                        <div class="category-article-image" style="background-image: url('https://images.unsplash.com/photo-1584515933487-779824d29309?w=800')"></div>
+                        <div class="category-article-content">
+                            <span class="category-tag">Healthcare</span>
+                            <h3>Universal Healthcare: The Global Debate Intensifies</h3>
+                            <p>As healthcare costs rise globally, nations grapple with delivering quality, affordable care to all citizens. Innovative models emerge from unexpected corners of the world.</p>
+                            <div class="article-meta">By Dr. Rachel Foster • 15 min read • Nov 10, 2025</div>
+                        </div>
+                    </article>
+
+                    <article class="category-article" onclick="openArticle('digital-rights')">
+                        <div class="category-article-image" style="background-image: url('https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?w=800')"></div>
+                        <div class="category-article-content">
+                            <span class="category-tag">Technology</span>
+                            <h3>Digital Rights Become The New Civil Rights Frontier</h3>
+                            <p>Privacy, data ownership, and online freedom emerge as defining political issues of our era. Lawmakers struggle to balance innovation with protection of fundamental rights.</p>
+                            <div class="article-meta">By Benjamin Carter • 14 min read • Nov 9, 2025</div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+
+        <!-- BUSINESS PAGE -->
+        <div id="business-page" class="content-section">
+            <div class="page-content">
+                <div class="page-header">
+                    <h1 class="page-title">Business & Finance</h1>
+                    <p class="page-subtitle">Markets, economics, and corporate news</p>
+                </div>
+
+                <div class="category-grid">
+                    <article class="category-article" onclick="openArticle('startup-boom')">
+                        <div class="category-article-image" style="background-image: url('https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=800')"></div>
+                        <div class="category-article-content">
+                            <span class="category-tag">Startups</span>
+                            <h3>The New Startup Boom: Innovation Beyond Silicon Valley</h3>
+                            <p>Entrepreneurial hotspots emerge globally as venture capital flows to innovative startups worldwide. From Berlin to Bangalore, new tech hubs challenge Silicon Valley's dominance.</p>
+                            <div class="article-meta">By Jennifer Liu • 11 min read • Nov 12, 2025</div>
+                        </div>
+                    </article>
+
+                    <article class="category-article" onclick="openArticle('sustainable-business')">
+                        <div class="category-article-image" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=800')"></div>
+                        <div class="category-article-content">
+                            <span class="category-tag">Sustainability</span>
+                            <h3>Corporate Sustainability: From Buzzword to Bottom Line</h3>
+                            <p>Companies discover that environmental responsibility drives profitability. ESG investing reaches new heights as stakeholders demand accountability and measurable impact.</p>
+                            <div class="article-meta">By Thomas Anderson • 13 min read • Nov 11, 2025</div>
+                        </div>
+                    </article>
+
+                    <article class="category-article" onclick="openArticle('crypto-mainstream')">
+                        <div class="category-article-image" style="background-image: url('https://images.unsplash.com/photo-1621504450181-5d356f61d307?w=800')"></div>
+                        <div class="category-article-content">
+                            <span class="category-tag">Cryptocurrency</span>
+                            <h3>Cryptocurrency Goes Mainstream: Institutional Adoption Accelerates</h3>
+                            <p>Major financial institutions embrace digital assets as regulatory clarity emerges. Traditional finance and crypto converge, creating new opportunities and challenges.</p>
+                            <div class="article-meta">By Maria Gonzalez • 16 min read • Nov 10, 2025</div>
+                        </div>
+                    </article>
+
+                    <article class="category-article" onclick="openArticle('supply-chain')">
+                        <div class="category-article-image" style="background-image: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800')"></div>
+                        <div class="category-article-content">
+                            <span class="category-tag">Logistics</span>
+                            <h3>Supply Chain Revolution: AI and Automation Transform Global Trade</h3>
+                            <p>Artificial intelligence and robotics reshape supply chains, making them more resilient, efficient, and sustainable. The logistics industry undergoes its biggest transformation in decades.</p>
+                            <div class="article-meta">By Richard Chen • 12 min read • Nov 9, 2025</div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+
+        <!-- TECHNOLOGY PAGE -->
+        <div id="technology-page" class="content-section">
+            <div class="page-content">
+                <div class="page-header">
+                    <h1 class="page-title">Technology</h1>
+                    <p class="page-subtitle">Innovation, gadgets, and the future of tech</p>
+                </div>
+
+                <div class="category-grid">
+                    <article class="category-article" onclick="openArticle('ai-ethics')">
+                        <div class="category-article-image" style="background-image: url('https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800')"></div>
+                        <div class="category-article-content">
+                            <span class="category-tag">Artificial Intelligence</span>
+                            <h3>AI Ethics: Navigating The Moral Maze of Machine Intelligence</h3>
+                            <p>As AI systems become more sophisticated, society grapples with fundamental questions about bias, accountability, and the role of artificial intelligence in decision-making.</p>
+                            <div class="article-meta">By Dr. Sarah Johnson • 18 min read • Nov 12, 2025</div>
+                        </div>
+                    </article>
+
+                    <article class="category-article" onclick="openArticle('quantum-leap')">
+                        <div class="category-article-image" style="background-image: url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=800')"></div>
+                        <div class="category-article-content">
+                            <span class="category-tag">Quantum Computing</span>
+                            <h3>The Quantum Leap: Computing's Next Revolution</h3>
+                            <p>Quantum computers achieve practical breakthroughs, solving problems previously thought impossible. Industries from pharmaceuticals to finance prepare for the quantum age.</p>
+                            <div class="article-meta">By Dr. Lisa Zhang • 20 min read • Nov 11, 2025</div>
+                        </div>
+                    </article>
+
+                    <article class="category-article" onclick="openArticle('space-internet')">
+                        <div class="category-article-image" style="background-image: url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800')"></div>
+                        <div class="category-article-content">
+                            <span class="category-tag">Connectivity</span>
+                            <h3>Space-Based Internet: Connecting The Unconnected</h3>
+                            <p>Satellite constellations bring high-speed internet to remote corners of the globe, bridging the digital divide and enabling unprecedented connectivity for billions.</p>
+                            <div class="article-meta">By Michael Torres • 14 min read • Nov 10, 2025</div>
+                        </div>
+                    </article>
+
+                    <article class="category-article" onclick="openArticle('biotech-future')">
+                        <div class="category-article-image" style="background-image: url('https://images.unsplash.com/photo-1576086213369-97a306d36557?w=800')"></div>
+                        <div class="category-article-content">
+                            <span class="category-tag">Biotechnology</span>
+                            <h3>Biotechnology's Promise: Engineering Life's Building Blocks</h3>
+                            <p>CRISPR and gene editing technologies move from laboratory to clinic, offering hope for treating genetic diseases and extending human healthspan.</p>
+                            <div class="article-meta">By Dr. Amanda Foster • 16 min read • Nov 9, 2025</div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+
+        <!-- CULTURE PAGE -->
+        <div id="culture-page" class="content-section">
+            <div class="page-content">
+                <div class="page-header">
+                    <h1 class="page-title">Arts & Culture</h1>
+                    <p class="page-subtitle">Entertainment, arts, and cultural movements</p>
+                </div>
+
+                <div class="category-grid">
+                    <article class="category-article" onclick="openArticle('streaming-wars')">
+                        <div class="category-article-image" style="background-image: url('https://i.ytimg.com/vi/lEWXDwzcP4M/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDFBjBuwT_fmaV8OjvmmUqj2xV8AQ')"></div>
+                        <div class="category-article-content">
+                            <span class="category-tag">Entertainment</span>
+                            <h3>Streaming Wars: The Battle For Your Screen Time</h3>
+                            <p>As streaming platforms multiply, content creators and platforms vie for audience attention. The entertainment landscape undergoes its most dramatic shift since television's golden age.</p>
+                            <div class="article-meta">By Emily Rodriguez • 12 min read • Nov 12, 2025</div>
+                        </div>
+                    </article>
+
+                    <article class="category-article" onclick="openArticle('digital-art')">
+                        <div class="category-article-image" style="background-image: url('https://images.unsplash.com/photo-1561214115-f2f134cc4912?w=800')"></div>
+                        <div class="category-article-content">
+                            <span class="category-tag">Digital Art</span>
+                            <h3>NFTs and Digital Art: Redefining Creative Ownership</h3>
+                            <p>Digital artists find new avenues for monetization and recognition through blockchain technology. The art world grapples with questions of value, authenticity, and accessibility.</p>
+                            <div class="article-meta">By Marcus Webb • 15 min read • Nov 11, 2025</div>
+                        </div>
+                    </article>
+
+                    <article class="category-article" onclick="openArticle('music-evolution')">
+                        <div class="category-article-image" style="background-image: url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800')"></div>
+                        <div class="category-article-content">
+                            <span class="category-tag">Music</span>
+                            <h3>The Evolution of Music: AI Collaboration and Human Creativity</h3>
+                            <p>Musicians embrace AI as a collaborative tool, creating new genres and sounds previously unimaginable. The fusion of human creativity and machine learning produces revolutionary art.</p>
+                            <div class="article-meta">By Jordan Lee • 13 min read • Nov 10, 2025</div>
+                        </div>
+                    </article>
+
+                    <article class="category-article" onclick="openArticle('global-cuisine')">
+                        <div class="category-article-image" style="background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800')"></div>
+                        <div class="category-article-content">
+                            <span class="category-tag">Food</span>
+                            <h3>Global Cuisine Goes Sustainable: Farm to Table Goes High-Tech</h3>
+                            <p>Restaurants worldwide embrace sustainable practices and innovative technologies. From vertical farms to lab-grown meat, the culinary world reinvents itself for a sustainable future.</p>
+                            <div class="article-meta">By Chef Isabella Martin • 11 min read • Nov 9, 2025</div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+
+        <section class="newsletter">
+            <h2>Stay Informed</h2>
+            <p>Join 500,000+ readers who start their day with our premium newsletter</p>
+            <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Sections</h4>
+                <ul>
+                    <li><a onclick="navigateTo('world')">World News</a></li>
+                    <li><a onclick="navigateTo('politics')">Politics</a></li>
+                    <li><a onclick="navigateTo('business')">Business</a></li>
+                    <li><a onclick="navigateTo('technology')">Technology</a></li>
+                    <li><a onclick="navigateTo('culture')">Arts & Culture</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a onclick="openModal('about')">About Us</a></li>
+                    <li><a onclick="openModal('careers')">Careers</a></li>
+                    <li><a onclick="openModal('press')">Press Room</a></li>
+                    <li><a onclick="openModal('contact')">Contact</a></li>
+                    <li><a onclick="openModal('advertise')">Advertise</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a onclick="openModal('help')">Help Center</a></li>
+                    <li><a onclick="openModal('privacy')">Privacy Policy</a></li>
+                    <li><a onclick="openModal('terms')">Terms of Service</a></li>
+                    <li><a onclick="openModal('cookies')">Cookie Policy</a></li>
+                    <li><a onclick="openModal('accessibility')">Accessibility</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li><a href="https://twitter.com" target="_blank">Twitter</a></li>
+                    <li><a href="https://facebook.com" target="_blank">Facebook</a></li>
+                    <li><a href="https://instagram.com" target="_blank">Instagram</a></li>
+                    <li><a href="https://linkedin.com" target="_blank">LinkedIn</a></li>
+                    <li><a href="https://youtube.com" target="_blank">YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Revaeri News. All rights reserved. Premium journalism for discerning readers.</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="articleModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modal-title">Article Title</h2>
+            <div id="modal-image" class="modal-image"></div>
+            <div class="article-meta" id="modal-meta">Author • Read time</div>
+            <div class="modal-article-content" id="modal-content">
+                <p>Loading content...</p>
+            </div>
+            <div class="share-buttons">
+                <button class="share-btn" onclick="shareArticle('twitter', event)">🐦</button>
+                <button class="share-btn" onclick="shareArticle('facebook', event)">📘</button>
+                <button class="share-btn" onclick="shareArticle('linkedin', event)">💼</button>
+            </div>
+        </div>
+    </div>
+
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+        <span id="theme-icon">🌙</span>
+    </button>
+
+    <script>
+        // Article Database
+        const articles = {
+            'ai-revolution': {
+                title: 'AI Revolution: The New Frontier of Creative Industries',
+                image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200',
+                author: 'James Chen',
+                readTime: '8 min read',
+                content: `
+                    <p>Artificial Intelligence is no longer just a tool for data processing and automation—it has become a creative partner, collaborating with artists, musicians, writers, and designers to produce works that challenge our understanding of creativity itself.</p>
+                    
+                    <h2>The Creative AI Explosion</h2>
+                    <p>From generating stunning visual art to composing symphonies, AI systems have demonstrated remarkable capabilities in creative domains. Tools like DALL-E, Midjourney, and Stable Diffusion have democratized visual creation, allowing anyone to bring their imagination to life with simple text prompts.</p>
+                    
+                    <p>But the real revolution isn't just in the technology—it's in how creators are using these tools. Rather than replacing human creativity, AI is amplifying it, handling tedious tasks and providing inspiration that pushes human artists to new heights.</p>
+                    
+                    <h2>Music and AI</h2>
+                    <p>In the music industry, AI is composing original scores, suggesting harmonies, and even creating entirely new genres by analyzing patterns across thousands of songs. Musicians are using these tools not to replace their craft, but to explore sonic territories previously inaccessible.</p>
+                    
+                    <h2>The Future of Creativity</h2>
+                    <p>As AI continues to evolve, the line between human and machine creativity will blur further. The question isn't whether AI will replace human creators, but how we'll work together to create art that neither could produce alone. This partnership promises to usher in a new renaissance of human creativity.</p>
+                `
+            },
+            'global-markets': {
+                title: 'Global Markets Navigate Unprecedented Economic Shifts',
+                image: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200',
+                author: 'Alexandra Rodriguez',
+                readTime: '6 min read',
+                content: `
+                    <p>The global economic landscape is undergoing a transformation unlike anything seen since the post-war era. As emerging markets gain influence and traditional powers adapt, investors and businesses must navigate an increasingly complex financial ecosystem.</p>
+                    
+                    <h2>Emerging Market Ascendance</h2>
+                    <p>Countries across Asia, Africa, and Latin America are no longer just manufacturing hubs—they're becoming innovation centers and consumer markets that rival established economies. This shift is forcing a complete recalibration of global investment strategies.</p>
+                    
+                    <p>India's digital revolution, Southeast Asia's startup boom, and Africa's mobile-first economy represent not just growth opportunities but fundamental changes in how global commerce operates.</p>
+                    
+                    <h2>The Digital Currency Pivot</h2>
+                    <p>Central banks worldwide are exploring digital currencies, recognizing that the future of money is inevitably digital. This transition will reshape everything from monetary policy to international trade.</p>
+                    
+                    <h2>Navigating Uncertainty</h2>
+                    <p>While opportunities abound, challenges remain. Geopolitical tensions, climate risks, and technological disruption create volatility. Successful investors are those who can balance risk and opportunity in this new economic paradigm, recognizing that traditional models may no longer apply.</p>
+                `
+            },
+            'independent-cinema': {
+                title: 'The Renaissance of Independent Cinema',
+                image: 'https://images.unsplash.com/photo-1574267432644-f610f5b7e4d0?w=1200',
+                author: 'Michael Thompson',
+                readTime: '10 min read',
+                content: `
+                    <p>Independent cinema is experiencing a golden age. Freed from studio constraints and empowered by streaming platforms, independent filmmakers are creating bold, innovative works that challenge conventions and captivate audiences worldwide.</p>
+                    
+                    <h2>The Streaming Revolution</h2>
+                    <p>Netflix, Amazon Prime, Apple TV+, and others aren't just distributors—they're patrons of a new artistic movement. By funding diverse voices and experimental narratives, streaming platforms have become the modern equivalent of Renaissance-era benefactors.</p>
+                    
+                    <p>Films that would have struggled to find theatrical distribution now reach millions globally. Directors from every corner of the world can share their stories without compromising their vision to appease studio executives.</p>
+                    
+                    <h2>Technology Democratizes Filmmaking</h2>
+                    <p>High-quality cameras are affordable. Editing software is powerful yet accessible. Distribution channels are open. The barriers that once made filmmaking an exclusive club have crumbled, allowing talent to shine regardless of background or budget.</p>
+                    
+                    <h2>Diverse Stories, Global Audiences</h2>
+                    <p>This renaissance isn't just about quantity—it's about diversity. Stories from cultures and perspectives long marginalized in mainstream cinema are finding enthusiastic audiences. Viewers are hungry for authentic, unique narratives that reflect the complexity of human experience.</p>
+                    
+                    <p>The future of cinema is independent, diverse, and thrilling. As technology continues to evolve and platforms compete for content, we can expect this golden age to shine even brighter.</p>
+                `
+            },
+            'renewable-energy': {
+                title: 'Breakthrough in Renewable Energy Storage',
+                image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1200',
+                author: 'Dr. Emily Watson',
+                readTime: '7 min read',
+                content: `
+                    <p>The biggest challenge facing renewable energy has always been storage. Solar and wind power are intermittent—the sun doesn't always shine, and the wind doesn't always blow. But a new generation of battery technology is solving this fundamental problem, paving the way for a truly renewable future.</p>
+                    
+                    <h2>Solid-State Batteries</h2>
+                    <p>The breakthrough comes from solid-state battery technology, which replaces traditional liquid electrolytes with solid materials. These batteries are safer, longer-lasting, and can store significantly more energy in the same space.</p>
+                    
+                    <p>Early deployments show promise. Grid-scale storage facilities using solid-state batteries can store enough energy to power cities through the night or during periods of low renewable generation. This capability transforms renewable energy from a supplementary source to a primary one.</p>
+                    
+                    <h2>Economic Implications</h2>
+                    <p>As battery costs fall—and they're falling rapidly—renewable energy becomes not just environmentally responsible but economically superior to fossil fuels. The tipping point has arrived where clean energy is also the cheapest energy.</p>
+                    
+                    <h2>The Path Forward</h2>
+                    <p>Challenges remain. Manufacturing must scale. Supply chains must be established. But the trajectory is clear: within a decade, energy storage will no longer be a barrier to renewable adoption. The fossil fuel era is ending not through regulation or moralization, but through simple economic obsolescence.</p>
+                `
+            },
+            'democracy-digital': {
+                title: 'Democracy in the Digital Age',
+                image: 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=1200',
+                author: 'Robert Kim',
+                readTime: '9 min read',
+                content: `
+                    <p>Digital technology promised to strengthen democracy by enabling greater participation and transparency. Instead, it has created new challenges: misinformation, echo chambers, and digital manipulation threaten the foundations of democratic society.</p>
+                    
+                    <h2>The Information Crisis</h2>
+                    <p>Social media algorithms prioritize engagement over truth, creating environments where sensational misinformation spreads faster than factual reporting. This isn't just annoying—it's undermining citizens' ability to make informed decisions.</p>
+                    
+                    <p>Foreign actors exploit these vulnerabilities, using sophisticated campaigns to sow discord and manipulate public opinion. The digital battlefield is real, and democracy itself is at stake.</p>
+                    
+                    <h2>Digital Democracy Done Right</h2>
+                    <p>But technology isn't inherently anti-democratic. Estonia's e-government systems show how digital tools can increase participation and transparency. Taiwan's vTaiwan platform demonstrates how online deliberation can solve complex policy challenges.</p>
+                    
+                    <h2>The Way Forward</h2>
+                    <p>Saving digital democracy requires multiple approaches: better platform design, digital literacy education, robust fact-checking infrastructure, and regulations that hold technology companies accountable without stifling innovation.</p>
+                    
+                    <p>The promise of digital democracy remains real. We must work to realize it before the threats overwhelm the opportunities.</p>
+                `
+            },
+            'green-cities': {
+                title: 'Green Revolution: Cities Go Carbon-Free',
+                image: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=1200',
+                author: 'Emma Green',
+                readTime: '11 min read',
+                content: `
+                    <p>Cities account for over 70% of global carbon emissions. But forward-thinking urban centers worldwide are demonstrating that cities can be part of the climate solution, not just the problem.</p>
+                    
+                    <h2>Copenhagen's Carbon Neutrality</h2>
+                    <p>Copenhagen aims to be carbon neutral by 2025—and it's on track. Through extensive cycling infrastructure, renewable heating systems, and green building standards, the Danish capital is showing what's possible when cities commit to sustainability.</p>
+                    
+                    <h2>Singapore's Vertical Forests</h2>
+                    <p>In land-scarce Singapore, the solution is to grow up. Buildings integrate extensive greenery, creating vertical forests that clean air, reduce temperatures, and provide habitats for urban wildlife. Architecture and nature merge seamlessly.</p>
+                    
+                    <h2>Los Angeles's Transportation Revolution</h2>
+                    <p>Car-dependent Los Angeles is undergoing a remarkable transformation. Massive investments in public transit, combined with electric vehicle infrastructure and pedestrian-friendly development, are reshaping how Angelenos move through their city.</p>
+                    
+                    <h2>The Urban Future</h2>
+                    <p>These aren't isolated experiments—they're blueprints for urban sustainability worldwide. As more cities adopt these innovations, urban living becomes synonymous with sustainable living. The green city is the city of the future.</p>
+                `
+            },
+            '5g-networks': {
+                title: '5G Networks Transform Daily Life',
+                image: 'https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?w=1200',
+                author: 'Alex Rivera',
+                readTime: '13 min read',
+                content: `
+                    <p>5G isn't just faster internet—it's a fundamental reimagining of connectivity that will transform everything from healthcare to transportation to entertainment.</p>
+                    
+                    <h2>Ultra-Low Latency</h2>
+                    <p>5G's near-instantaneous response times enable applications impossible with previous networks. Remote surgery becomes viable. Autonomous vehicles can communicate in real-time. Industrial automation reaches new levels of precision.</p>
+                    
+                    <h2>Smart Cities</h2>
+                    <p>5G provides the backbone for smart city infrastructure. Traffic lights adjust in real-time to optimize flow. Utilities monitor and respond to demand instantly. Emergency services coordinate with unprecedented efficiency.</p>
+                    
+                    <h2>Entertainment Evolution</h2>
+                    <p>Virtual and augmented reality require enormous bandwidth and minimal latency—exactly what 5G provides. Immersive experiences that seemed like science fiction become everyday reality.</p>
+                    
+                    <h2>The Connected Future</h2>
+                    <p>As 5G deployment continues globally, expect rapid innovation across every sector. The question isn't whether 5G will transform society, but how quickly and in what ways. The connected future is arriving faster than most realize.</p>
+                `
+            },
+            'remote-work': {
+                title: 'The Rise of Remote Work Culture',
+                image: 'https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=1200',
+                author: 'Sophia Patel',
+                readTime: '12 min read',
+                content: `
+                    <p>The pandemic forced a global experiment in remote work. The results surprised even optimists: productivity increased, costs decreased, and employees reported higher satisfaction. There's no going back to the old ways.</p>
+                    
+                    <h2>The Productivity Paradox</h2>
+                    <p>Critics predicted remote work would crater productivity. The opposite occurred. Without commutes and office distractions, many workers accomplished more in less time. Companies saved on real estate while accessing global talent pools.</p>
+                    
+                    <h2>Work-Life Integration</h2>
+                    <p>Remote work enables genuine work-life integration. Parents can attend school events. Caregivers can manage responsibilities. People can live where they want, not where their employer dictates.</p>
+                    
+                    <h2>The Challenges</h2>
+                    <p>Remote work isn't without difficulties. Maintaining company culture, ensuring collaboration, and preventing burnout require intentional effort. The always-on nature of home offices can be as problematic as commuting.</p>
+                    
+                    <h2>The Hybrid Future</h2>
+                    <p>Most organizations are settling on hybrid models—combining remote flexibility with occasional in-person collaboration. This approach captures benefits of both while minimizing drawbacks. The office isn't dead; it's evolved into a collaboration hub rather than a daily destination.</p>
+                `
+            }
+        };
+
+        // Slideshow functionality
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        let slideInterval;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            if (index >= slides.length) currentSlideIndex = 0;
+            if (index < 0) currentSlideIndex = slides.length - 1;
+            
+            slides[currentSlideIndex].classList.add('active');
+            dots[currentSlideIndex].classList.add('active');
+        }
+
+        function changeSlide(direction) {
+            currentSlideIndex += direction;
+            showSlide(currentSlideIndex);
+            resetSlideInterval();
+        }
+
+        function currentSlide(index) {
+            currentSlideIndex = index;
+            showSlide(currentSlideIndex);
+            resetSlideInterval();
+        }
+
+        function autoSlide() {
+            currentSlideIndex++;
+            showSlide(currentSlideIndex);
+        }
+
+        function resetSlideInterval() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(autoSlide, 5000);
+        }
+
+        slideInterval = setInterval(autoSlide, 5000);
+
+        // Dark mode toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const themeIcon = document.getElementById('theme-icon');
+            const currentTheme = html.getAttribute('data-theme');
+            
+            if (currentTheme === 'dark') {
+                html.removeAttribute('data-theme');
+                themeIcon.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                themeIcon.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Navigation
+        function navigateTo(page) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            const targetPage = document.getElementById(page + '-page');
+            if (targetPage) {
+                targetPage.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Open article modal
+        function openArticle(articleId) {
+            const article = articles[articleId];
+            if (!article) {
+                openModal('generic');
+                return;
+            }
+            
+            const modal = document.getElementById('articleModal');
+            document.getElementById('modal-title').textContent = article.title;
+            document.getElementById('modal-image').style.backgroundImage = `url('${article.image}')`;
+            document.getElementById('modal-meta').textContent = `By ${article.author} • ${article.readTime}`;
+            document.getElementById('modal-content').innerHTML = article.content;
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Generic modal for other content
+        function openModal(type) {
+            const modal = document.getElementById('articleModal');
+            const modalImage = document.getElementById('modal-image');
+            
+            const modalContent = {
+                'subscribe': {
+                    title: 'Subscribe to Revaeri News',
+                    image: 'https://images.unsplash.com/photo-1586339949916-3e9457bef6d3?w=1200',
+                    meta: 'Premium Journalism',
+                    content: '<p>Join over 500,000 readers who trust Revaeri News for in-depth, unbiased journalism.</p><h2>Subscription Benefits</h2><p>• Unlimited access to all articles</p><p>• Ad-free reading experience</p><p>• Exclusive newsletters and analysis</p><p>• Support independent journalism</p><h2>Plans Starting at $9.99/month</h2><p>Subscribe now and get your first month free!</p>'
+                },
+                'about': {
+                    title: 'About Revaeri News',
+                    image: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200',
+                    meta: 'Our Story',
+                    content: '<p>Revaeri News was founded in 2020 with a mission to deliver premium, unbiased journalism to readers worldwide.</p><h2>Our Values</h2><p>We believe in truth, transparency, and the power of quality journalism to inform and inspire. Our team of award-winning journalists and editors work tirelessly to bring you stories that matter.</p><h2>Global Reach</h2><p>With correspondents in 50 countries and readers in over 150 nations, Revaeri News is truly a global news organization.</p>'
+                },
+                'careers': {
+                    title: 'Careers at Revaeri News',
+                    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200',
+                    meta: 'Join Our Team',
+                    content: '<p>Be part of a team committed to excellence in journalism.</p><h2>Open Positions</h2><p>• Senior Investigative Reporter</p><p>• Data Journalist</p><p>• Video Producer</p><p>• Social Media Manager</p><p>• Software Engineer</p><h2>Why Work Here?</h2><p>Competitive salaries, comprehensive benefits, remote work options, and the opportunity to make a real impact through journalism.</p>'
+                },
+                'contact': {
+                    title: 'Contact Us',
+                    image: 'https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1200',
+                    meta: 'Get in Touch',
+                    content: '<p>We love hearing from our readers.</p><h2>Email</h2><p>editorial@revaerinews.com</p><h2>Phone</h2><p>+1 (555) 123-4567</p><h2>Address</h2><p>123 News Street, Media City, MC 12345</p><h2>Social Media</h2><p>Follow us on Twitter, Facebook, Instagram, and LinkedIn for the latest updates.</p>'
+                },
+                'generic': {
+                    title: 'Coming Soon',
+                    image: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200',
+                    meta: 'Stay Tuned',
+                    content: '<p>This article is being prepared by our editorial team. Check back soon for the full story.</p>'
+                }
+            };
+            
+            const content = modalContent[type] || modalContent['generic'];
+            document.getElementById('modal-title').textContent = content.title;
+            modalImage.style.backgroundImage = `url('${content.image}')`;
+            document.getElementById('modal-meta').textContent = content.meta;
+            document.getElementById('modal-content').innerHTML = content.content;
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('articleModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('articleModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Share functionality
+        function shareArticle(platform, event) {
+            if (event) event.stopPropagation();
+            const url = window.location.href;
+            const text = 'Check out this article from Revaeri News!';
+            
+            const shareUrls = {
+                'twitter': `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`,
+                'facebook': `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
+                'linkedin': `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`
+            };
+            
+            if (shareUrls[platform]) {
+                window.open(shareUrls[platform], '_blank', 'width=600,height=400');
+            }
+        }
+
+        // Newsletter subscription
+        function subscribeNewsletter(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input').value;
+            alert(`Thank you for subscribing! We'll send updates to ${email}.`);
+            event.target.reset();
+        }
+
+        // Search functionality
+        function performSearch() {
+            const query = document.getElementById('search-input').value;
+            if (query) {
+                alert(`Searching for: ${query}\n\nSearch functionality would be implemented here with backend integration.`);
+            }
+        }
+
+        // Allow Enter key for search
+        document.getElementById('search-input')?.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+
+        // Load saved theme and update date
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            const themeIcon = document.getElementById('theme-icon');
+            
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeIcon.textContent = '☀️';
+            }
+
+            // Update date dynamically
+            const dateElement = document.getElementById('current-date');
+            const today = new Date();
+            dateElement.textContent = today.toLocaleDateString('en-US', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Add loading animation for images
+        document.querySelectorAll('[style*="background-image"]').forEach(element => {
+            const bgImage = element.style.backgroundImage;
+            if (bgImage && bgImage.includes('url')) {
+                element.style.backgroundColor = 'var(--light-gray)';
+            }
+        });
+
+        // Keyboard navigation for modal
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Add active state to navigation
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelectorAll('nav a').forEach(l => l.style.color = 'rgba(255,255,255,0.8)');
+                this.style.color = 'white';
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.article-card, .category-article').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Prevent body scroll when modal is open
+        const modal = document.getElementById('articleModal');
+        const mutationObserver = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.attributeName === 'style') {
+                    if (modal.style.display === 'block') {
+                        document.body.style.overflow = 'hidden';
+                    } else {
+                        document.body.style.overflow = 'auto';
+                    }
+                }
+            });
+        });
+
+        mutationObserver.observe(modal, { attributes: true });
+
+        // Add hover effect to category tags
+        document.querySelectorAll('.category-tag').forEach(tag => {
+            tag.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            tag.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+
+        // Lazy loading for background images
+        const lazyLoadImages = () => {
+            const imageElements = document.querySelectorAll('[style*="background-image"]');
+            imageElements.forEach(element => {
+                const rect = element.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    // Image is in viewport
+                    element.style.opacity = '1';
+                }
+            });
+        };
+
+        window.addEventListener('scroll', lazyLoadImages);
+        window.addEventListener('load', lazyLoadImages);
+
+        // Add ripple effect to buttons
+        document.querySelectorAll('button, .article-card, .category-article').forEach(element => {
+            element.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(202, 140, 194, 0.3)';
+                ripple.style.transform = 'scale(0)';
+                ripple.style.animation = 'ripple 0.6s ease-out';
+                ripple.style.pointerEvents = 'none';
+                
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Add CSS for ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Progress bar for article reading
+        const createReadingProgress = () => {
+            const progressBar = document.createElement('div');
+            progressBar.id = 'reading-progress';
+            progressBar.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 3px;
+                background: var(--accent);
+                width: 0%;
+                z-index: 9999;
+                transition: width 0.1s ease;
+            `;
+            document.body.appendChild(progressBar);
+
+            window.addEventListener('scroll', () => {
+                const windowHeight = window.innerHeight;
+                const documentHeight = document.documentElement.scrollHeight - windowHeight;
+                const scrolled = window.scrollY;
+                const progress = (scrolled / documentHeight) * 100;
+                progressBar.style.width = progress + '%';
+            });
+        };
+
+        createReadingProgress();
+
+        // Back to top button
+        const backToTop = document.createElement('button');
+        backToTop.innerHTML = '↑';
+        backToTop.style.cssText = `
+            position: fixed;
+            bottom: 100px;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: var(--primary);
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        `;
+        document.body.appendChild(backToTop);
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.style.opacity = '1';
+            } else {
+                backToTop.style.opacity = '0';
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        backToTop.addEventListener('mouseenter', () => {
+            backToTop.style.transform = 'scale(1.1)';
+        });
+
+        backToTop.addEventListener('mouseleave', () => {
+            backToTop.style.transform = 'scale(1)';
+        });
+
+        // Print functionality
+        window.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+                e.preventDefault();
+                window.print();
+            }
+        });
+
+        // Add print styles
+        const printStyle = document.createElement('style');
+        printStyle.textContent = `
+            @media print {
+                .ticker, header, nav, .newsletter, footer, .theme-toggle, #reading-progress, button {
+                    display: none !important;
+                }
+                .modal-content {
+                    box-shadow: none;
+                    border: 1px solid #000;
+                }
+                body {
+                    background: white;
+                    color: black;
+                }
+            }
+        `;
+        document.head.appendChild(printStyle);
+
+        // Detect if user prefers dark mode
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            if (!localStorage.getItem('theme')) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.getElementById('theme-icon').textContent = '☀️';
+            }
+        }
+
+        // Handle orientation change
+        window.addEventListener('orientationchange', () => {
+            setTimeout(() => {
+                window.scrollTo(0, window.scrollY + 1);
+                window.scrollTo(0, window.scrollY - 1);
+            }, 100);
+        });
+
+        // Service Worker registration (for PWA capabilities)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                // Service worker would be registered here in production
+                console.log('Service Worker support detected');
+            });
+        }
+
+        // Analytics placeholder
+        const trackPageView = (page) => {
+            console.log(`Page view: ${page}`);
+            // Analytics tracking would be implemented here
+        };
+
+        // Track initial page load
+        trackPageView('home');
+
+        // Add meta theme-color for mobile browsers
+        const metaTheme = document.createElement('meta');
+        metaTheme.name = 'theme-color';
+        metaTheme.content = '#361732';
+        document.head.appendChild(metaTheme);
+
+        // Update theme-color on theme change
+        const themeToggleBtn = document.querySelector('.theme-toggle');
+        if (themeToggleBtn) {
+            const observer = new MutationObserver(() => {
+                const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                metaTheme.content = isDark ? '#361732' : '#FAF4FA';
+            });
+            observer.observe(document.documentElement, { attributes: true });
+        }
+
+        // Accessibility: Skip to main content
+        const skipLink = document.createElement('a');
+        skipLink.href = '#main';
+        skipLink.textContent = 'Skip to main content';
+        skipLink.style.cssText = `
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--accent);
+            color: var(--primary);
+            padding: 8px;
+            text-decoration: none;
+            z-index: 10000;
+        `;
+        skipLink.addEventListener('focus', () => {
+            skipLink.style.top = '0';
+        });
+        skipLink.addEventListener('blur', () => {
+            skipLink.style.top = '-40px';
+        });
+        document.body.insertBefore(skipLink, document.body.firstChild);
+
+        // Add id to main for skip link
+        const main = document.querySelector('main');
+        if (main) {
+            main.id = 'main';
+        }
+
+        console.log('Revaeri News - Premium Journalism Platform');
+        console.log('All features loaded successfully!');
+    </script>
+</body>
+</html>
